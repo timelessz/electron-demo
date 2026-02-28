@@ -1,0 +1,30 @@
+{
+  "name": "electron",
+  "version": "1.0.0",
+  "description": "Minimal Electron app",
+  "main": "main.js",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "dev:renderer": "vite --host localhost --port 5190 --strictPort",
+    "dev:electron": "wait-on http-get://localhost:5190 && electron .",
+    "start": "npm run dev",
+    "start:prod": "electron .",
+    "build:renderer": "vite build",
+    "build": "npm run build:renderer"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.4",
+    "concurrently": "^9.2.1",
+    "electron": "^40.6.1",
+    "electron-reloader": "^1.2.3",
+    "vite": "^7.3.1",
+    "wait-on": "^9.0.4"
+  },
+  "dependencies": {
+    "vue": "^3.5.29",
+    "vue-router": "^4.5.1"
+  }
+}
