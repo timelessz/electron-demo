@@ -3,7 +3,7 @@ export const CRM_CONFIG = Object.freeze({
   timeoutMs: 10000,
   tokenStorageKey: "crm_token",
   userStorageKey: "crm_user",
-  useMockAuth: true,
+  useMockAuth: false,
   endpoints: {
     login: "/auth/login",
   },
